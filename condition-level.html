@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Condition - SERVIFY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .condition-card {
+            border: 2px solid #eee;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .condition-card:hover {
+            border-color: #F39200;
+            background-color: #fff9f0;
+        }
+
+        .condition-card.selected {
+            border-color: #F39200;
+            background-color: #fff4e0;
+            box-shadow: 0 4px 10px rgba(243, 146, 0, 0.2);
+        }
+
+        .condition-info h3 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .condition-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .check-icon {
+            font-size: 1.5rem;
+            color: #F39200;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .condition-card.selected .check-icon {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">SERVIFY</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#reviews">Reviews</a></li>
+                    <li><a href="https://wa.me/923032620270" target="_blank" class="btn">WhatsApp Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="container" style="padding: 60px 20px;">
+        <div style="max-width: 500px; margin: 0 auto;">
+            <div style="margin-bottom: 30px;">
+                <span style="color: #999; font-size: 0.9rem;">Step 2 of 4</span>
+                <div style="height: 4px; background: #eee; margin-top: 10px; border-radius: 2px;">
+                    <div style="width: 50%; height: 100%; background: #F39200; border-radius: 2px;"></div>
+                </div>
+            </div>
+
+            <h1 class="section-title" style="text-align: left;">Condition Level</h1>
+            <p style="color: #666; margin-bottom: 30px;">How much cleaning/work is required?</p>
+
+            <div id="conditions">
+                <div class="condition-card" onclick="selectCondition('Easy', this)">
+                    <div class="condition-info">
+                        <h3>Easy</h3>
+                        <p>Regular dust and light stains. Routine maintenance.</p>
+                    </div>
+                    <div class="check-icon">✓</div>
+                </div>
+
+                <div class="condition-card" onclick="selectCondition('Medium', this)">
+                    <div class="condition-info">
+                        <h3>Medium</h3>
+                        <p>Visible stains, grease, or accumulated dust. Needs extra scrub.</p>
+                    </div>
+                    <div class="check-icon">✓</div>
+                </div>
+
+                <div class="condition-card" onclick="selectCondition('Hard', this)">
+                    <div class="condition-info">
+                        <h3>Hard</h3>
+                        <p>Heavy stains, deep grime, or post-renovation cleanup. Intense work.</p>
+                    </div>
+                    <div class="check-icon">✓</div>
+                </div>
+            </div>
+
+            <div id="tip-box"
+                style="background: #eef7ff; padding: 15px; border-radius: 8px; font-size: 0.9rem; color: #0056b3; margin-top: 20px; display: none;">
+                <strong>Tip:</strong> <span id="tip-text"></span>
+            </div>
+
+            <button onclick="submitCondition()" class="btn" style="width: 100%; margin-top: 30px;">Next:
+                Schedule</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Follow For Exclusive Deals And Savings</h4>
+
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">𝕏</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">📸</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <a href="mailto:sibghatullahzakriya@gmail.com" class="footer-btn">Contact Support</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Made By:</h4>
+                    <p style="margin-bottom: 5px;">SERVIFY Team</p>
+                    <p style="font-size: 0.85rem; color: #888;">Web Dev Project</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>Created By <span class="highlight-name">SERVIFY</span> | All Rights Reserved!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        let selectedLevel = null;
+
+        function selectCondition(level, element) {
+            selectedLevel = level;
+
+            // UI Update
+            document.querySelectorAll('.condition-card').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+
+            // Show dynamic tip
+            const tipBox = document.getElementById('tip-box');
+            const tipText = document.getElementById('tip-text');
+            tipBox.style.display = 'block';
+
+            if (level === 'Easy') tipText.textContent = "Great for weekly maintenance!";
+            else if (level === 'Medium') tipText.textContent = "Recommended for monthly deep cleaning.";
+            else if (level === 'Hard') tipText.textContent = "Best for move-in/move-out or seasonal cleaning.";
+        }
+
+        function submitCondition() {
+            if (!selectedLevel) {
+                alert("Please select a condition level.");
+                return;
+            }
+
+            const currentBooking = JSON.parse(localStorage.getItem('servify_booking') || '{}');
+            currentBooking.condition = selectedLevel;
+            localStorage.setItem('servify_booking', JSON.stringify(currentBooking));
+
+            window.location.href = 'schedule.html';
+        }
+    </script>
+</body>
+
+</html>
